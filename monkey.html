@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>🐵 Monkey Hash</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,sans-serif}body{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);height:100vh;color:#fff;overflow:auto;padding:20px;text-align:center;user-select:none}header{margin:20px 0}h1{font-size:clamp(2.2em,8vw,3.8em);background:linear-gradient(45deg,#ffd700,#ff6b6b);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:20px;text-shadow:0 0 30px #ffd700}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:15px;font-size:clamp(1em,3.5vw,1.3em);background:rgba(255,255,255,.15);padding:20px;border-radius:25px;backdrop-filter:blur(15px);margin:20px auto;max-width:600px}.monkey{display:grid;place-items:center;font-size:clamp(5em,22vw,10em);margin:30px 0;animation:bounce 1.2s infinite}@keyframes bounce{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-25px) scale(1.1)}}.card{background:rgba(255,255,255,.95);border-radius:30px;padding:35px;margin:25px auto;max-width:650px;box-shadow:0 30px 60px rgba(0,0,0,.4);animation:float 4s ease-in-out infinite}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}.question{font-size:clamp(1.4em,5.5vw,2.2em);color:#2c3e50;margin:25px 0;font-weight:700}.hash{background:linear-gradient(90deg,#34495e,#2c3e50);color:#ecf0f1;padding:18px;border-radius:20px;font-family:monospace;font-size:clamp(.85em,3vw,1em);margin:20px 0;word-break:break-all;box-shadow:inset 0 2px 10px rgba(0,0,0,.3)}.input-row{display:flex;flex-wrap:wrap;justify-content:center;gap:15px;margin:25px 0}#answer{width:clamp(220px,65vw,380px);padding:22px;font-size:clamp(1.2em,5vw,1.6em);border:4px solid #3498db;border-radius:30px;text-align:center;font-family:inherit;box-shadow:0 10px 30px rgba(52,152,219,.4);transition:all .3s}#answer:focus{outline:0;border-color:#e74c3c;transform:scale(1.03);box-shadow:0 0 35px rgba(231,76,60,.6)}button{padding:20px 40px;font-size:clamp(1.1em,4.5vw,1.4em);border:none;border-radius:30px;cursor:pointer;font-weight:700;box-shadow:0 12px 35px rgba(0,0,0,.3);transition:all .25s;touch-action:manipulation}#submitBtn{background:linear-gradient(145deg,#27ae60,#2ecc71);color:#fff;min-width:160px}#hintBtn{background:linear-gradient(145deg,#f39c12,#e67e22);color:#fff;min-width:140px}button:active{transform:translateY(4px) scale(.98);box-shadow:0 4px 15px rgba(0,0,0,.4)}.big-btn{background:linear-gradient(145deg,#e74c3c,#c0392b);color:#fff;font-size:clamp(1.2em,5vw,1.6em);padding:28px 60px;margin:25px;border-radius:40px;box-shadow:0 20px 50px rgba(231,76,60,.5);animation:pulse 2s infinite}@keyframes pulse{0%,100%{box-shadow:0 20px 50px rgba(231,76,60,.5)}50%{box-shadow:0 25px 60px rgba(231,76,60,.7)}}.progress-bar{width:90%;height:18px;background:rgba(255,255,255,.3);border-radius:12px;margin:30px auto;overflow:hidden;box-shadow:inset 0 3px 8px rgba(0,0,0,.2)}#progress-fill{height:100%;background:linear-gradient(90deg,#27ae60 0%,#f1c40f 50%,#e74c3c 100%);width:0;transition:width .6s cubic-bezier(.4,0,.2,1);box-shadow:0 0 25px rgba(255,255,255,.8)}.memories{background:rgba(255,255,255,.12);border-radius:25px;padding:25px;margin:25px auto;max-width:650px;max-height:220px;overflow-y:auto;backdrop-filter:blur(20px)}.memories h3{margin-bottom:20px;font-size:clamp(1.1em,4vw,1.4em)}.memory{background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;padding:18px;margin:12px 0;border-radius:20px;animation:memoryIn .7s cubic-bezier(.68,-.55,.265,1.55);box-shadow:0 15px 40px rgba(102,126,234,.6);text-shadow:1px 1px 3px rgba(0,0,0,.3)}@keyframes memoryIn{0%{transform:scale(0) rotate(-180deg);opacity:0}60%{transform:scale(1.2) rotate(10deg)}100%{transform:scale(1) rotate(0)}}.success{animation:successShake .6s;border:5px solid #27ae60!important;box-shadow:0 0 40px #27ae60!important}.error{animation:errorShake .6s;border:5px solid #e74c3c!important;box-shadow:0 0 40px #e74c3c!important}@keyframes successShake{0%,100%{transform:scale(1)}25%{transform:scale(1.15)}50%{transform:scale(1.05)}75%{transform:scale(1.12)}}@keyframes errorShake{0%,100%{transform:scale(1)}25%{transform:scale(.92)}50%{transform:scale(.88)}75%{transform:scale(.95)}}@media(max-width:600px){#input-row{flex-direction:column;align-items:center}#answer{width:95%!important}.stats{grid-template-columns:repeat(2,1fr);gap:10px}}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>🐵 MONKEY HASH 🧠</h1>
+<div class="stats">
+<span>⭐ <span id="level">1</span></span>
+<span>🧠 <span id="score">0</span>/15</span>
+<span>❤️ <span id="lives">3</span></span>
+<span>⏱️ <span id="time">0</span>с</span>
+<span>🔥 <span id="streak">0</span></span>
+</div>
+</header>
+
+<div class="monkey" id="monkeyEmoji">🐵</div>
+
+<div class="card" id="gameCard">
+<div class="question" id="questionText">Жми "ОК" чтобы начать!</div>
+<div class="hash" id="hashDisplay">🔐 Готовим хеш...</div>
+<div class="input-row" id="inputRow">
+<input type="text" id="answerField" placeholder="пиши ответ (банан)" autocomplete="off" autocorrect="off" autocapitalize="off" autofocus>
+<button id="checkButton">✅ ОК</button>
+<button id="hintButton">💡 НАМЕК</button>
+</div>
+<div class="progress-bar"><div class="progress-fill" id="progressBar"></div></div>
+</div>
+
+<div class="memories">
+<h3>📜 ПАМЯТЬ ОБЕЗЬЯНЫ</h3>
+<div id="memoryList"></div>
+</div>
+
+<button id="nextButton" class="big-btn" style="display:none">🚀 СЛЕДУЮЩИЙ УРОВЕНЬ</button>
+<button id="resetButton" class="big-btn" style="display:none">🔄 НОВАЯ ИГРА</button>
+</div>
+
+<script>
+class MonkeyHash{constructor(){this.level=1;this.score=0;this.lives=3;this.streak=0;this.current=0;this.start=Date.now();this.bestTime=localStorage.getItem('mh_best')||9999;this.puzzles=[{q:"Фрукт номер 1?",a:"банан",v:["банан","бананы"],h:"🍌 Изгиб",m:"Бананы рулят! 🍌"},{q:"Домик зеленый?",a:"джунгли
